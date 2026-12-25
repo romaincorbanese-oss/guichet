@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Guichet du Passeur</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E3B94F' stroke='%232A1A05' stroke-width='3'/%3E%3Cpath d='M20 46V28a12 12 0 0 1 24 0v18M14 46h36' fill='none' stroke='%232A1A05' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{
+  --or:#E3B94F; --or-clair:#F8EAB4; --encre:#2A1A05; --encre-douce:#4A300A; --bronze:#8A5A12; --ivoire:#FFF9EA; --tampon:#9A2418;
+  --titre:"Bitter",Georgia,"Times New Roman",serif; --texte:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--encre);font:400 17px/1.5 var(--texte);background:var(--or) repeating-linear-gradient(135deg,#D2A335 0,#F2DA8C 170px,#DDB145 350px,#F6E6A6 520px,#D3A63A 690px,#EBCB6C 800px,#D2A335 920px)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--titre);text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.billet{max-width:620px;margin:0 auto;padding:18px 16px 44px;display:flex;flex-direction:column;gap:30px}
+.tete{position:relative;overflow:hidden;border:3px solid var(--encre);border-radius:22px;padding:6px}
+.tete::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from -4.5deg at 10% 120%,rgba(255,255,255,.28) 0 4.5deg,transparent 4.5deg 9deg)}
+.tete-int{position:relative;border:1.5px solid var(--encre);border-radius:15px;padding:20px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.bandeau{background:var(--encre);color:var(--or-clair);font:800 15px/1 var(--titre);letter-spacing:.3em;text-transform:uppercase;text-align:center;padding:13px 26px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
+.tete h1{font-size:clamp(31px,9vw,46px);line-height:1.04;font-weight:800;letter-spacing:.01em}
+.chapo{max-width:33em;color:var(--encre-douce);font-weight:600}
+</style>
+<main class="billet">
+<header class="tete"><div class="tete-int">
+<p class="bandeau"><span aria-hidden="true">★ </span>Billet d’or<span aria-hidden="true"> ★</span></p>
+<h1>Le Guichet du Passeur</h1>
+<p class="chapo">Vos billets ne disent pas tout. Ici, on contrôle ce que vous y trouvez. Une bonne réponse ouvre la suite.</p>
+</div></header>
+<style>
+.carnet{background:var(--encre);color:var(--or-clair);border-radius:14px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.carnet h2{font-size:20px;line-height:1.15;font-weight:800;letter-spacing:.02em}
+.carnet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;align-items:baseline}
+.carnet dt{font:600 12px/1.2 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+.carnet dd{margin:0;font:600 17px/1.3 var(--titre)}
+.carnet dd[data-etat="inconnu"]{font-style:italic;color:var(--or)}
+</style>
+<section class="carnet" aria-labelledby="t-carnet">
+<h2 id="t-carnet">Carnet de route</h2>
+<dl>
+<dt>Voyageurs</dt><dd>Sept, pas un de moins</dd>
+<dt>Départ</dt><dd id="k-depart" data-etat="inconnu">À trouver sur vos billets</dd>
+<dt>Destination</dt><dd data-etat="inconnu">Tenue secrète</dd>
+</dl>
+</section>
+<style>
+.partie{display:flex;flex-direction:column;gap:14px}
+.partie>h2{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:.02em}
+.sous{color:var(--encre-douce);font-weight:600;margin-top:-8px}
+.etape{background:var(--ivoire);border:2px solid var(--encre);border-radius:14px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.etape[data-etat="ferme"]{background:rgba(255,249,234,.38);border-style:dashed}
+.etape[data-etat="ferme"] h3,.attente{color:var(--encre-douce)}
+.rang{font:600 12px/1.2 var(--texte);letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.etape[data-etat="ferme"] .rang{color:var(--encre-douce)}
+.etape h3{font-size:22px;line-height:1.15;font-weight:800}
+.question{display:flex;flex-direction:column;gap:6px;max-width:35em}
+form{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cases{display:flex;flex-wrap:wrap;gap:8px}
+.champ{display:flex;flex-direction:column;gap:5px;font:600 12px/1.2 var(--texte);letter-spacing:.1em;text-transform:uppercase;color:var(--encre-douce)}
+.long{align-self:stretch}
+input{width:100%;min-height:48px;background:#fff;border:2px solid var(--encre);border-radius:8px;padding:10px;font:600 19px/1.2 var(--titre);letter-spacing:.04em}
+.cases input{width:50px;padding:10px 2px;text-align:center;font-variant-numeric:tabular-nums}
+.cases .large input{width:76px}
+.sept{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-self:stretch;max-width:420px}
+.sept input{width:100%;font-size:18px;letter-spacing:0}
+button{min-height:48px;border:2px solid var(--encre);border-radius:999px;background:var(--encre);color:var(--or-clair);padding:10px 22px;font:600 16px/1.2 var(--texte);letter-spacing:.03em;cursor:pointer}
+button:hover{background:var(--encre-douce)}
+.retour{color:var(--tampon);font-weight:600}
+.retour:empty{margin-top:-12px}
+.suite{display:flex;flex-direction:column;gap:8px;border-top:2px dashed var(--encre);padding-top:14px;max-width:35em}
+.tampon{align-self:flex-start;transform:rotate(-5deg);border:3px double var(--tampon);border-radius:8px;color:var(--tampon);font:800 14px/1 var(--titre);letter-spacing:.24em;text-transform:uppercase;padding:8px 12px 7px;margin:2px 0 6px}
+.tampon+p{font:600 19px/1.35 var(--titre)}
+.vient .tampon{animation:frappe .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes frappe{from{transform:rotate(-14deg) scale(1.9);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+</style>
+<section class="partie" aria-labelledby="t-ch1">
+<h2 id="t-ch1">Chapitre 1 · Noël</h2>
+<p class="sous">Trois contrôles, à passer dans l’ordre, billets en main.</p>
+<article class="etape" id="c1" data-etat="ouvert">
+<p class="rang">Premier contrôle</p>
+<h3>Vos nombres</h3>
+<div class="question">
+<p>Chaque voyageur porte un nombre. Il n’est écrit nulle part sur son billet.</p>
+<p>Donnez-moi les sept, dans l’ordre que vous voulez.</p>
+</div>
+<form id="c1-f" novalidate>
+<div class="cases sept" role="group" aria-label="Les sept nombres">
+<input id="n1" aria-label="Nombre 1" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n2" aria-label="Nombre 2" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n3" aria-label="Nombre 3" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n4" aria-label="Nombre 4" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n5" aria-label="Nombre 5" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n6" aria-label="Nombre 6" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+<input id="n7" aria-label="Nombre 7" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off">
+</div>
+<button type="submit">Contrôler les nombres</button>
+<p class="retour" id="c1-r" role="status"></p>
+</form>
+<div class="suite" id="c1-s" hidden></div>
+</article>
+<article class="etape" id="c2" data-etat="ferme">
+<p class="rang">Deuxième contrôle</p>
+<h3 id="c2-t">Fermé</h3>
+<p class="attente" id="c2-a">Il s’ouvre après le premier contrôle.</p>
+<div class="question" id="c2-q" hidden></div>
+<form id="c2-f" novalidate hidden>
+<div class="cases">
+<label class="champ">Jour<input id="d-jour" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"></label>
+<label class="champ">Mois<input id="d-mois" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"></label>
+<label class="champ large">Année<input id="d-annee" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+<label class="champ">Heure<input id="d-heure" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"></label>
+<label class="champ">Minutes<input id="d-minutes" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off"></label>
+</div>
+<button type="submit">Contrôler le départ</button>
+<p class="retour" id="c2-r" role="status"></p>
+</form>
+<div class="suite" id="c2-s" hidden></div>
+</article>
+<article class="etape" id="c3" data-etat="ferme">
+<p class="rang">Troisième contrôle</p>
+<h3 id="c3-t">Fermé</h3>
+<p class="attente" id="c3-a">Il s’ouvre après le deuxième contrôle.</p>
+<div class="question" id="c3-q" hidden></div>
+<form id="c3-f" novalidate hidden>
+<label class="champ long">Votre phrase<input id="phrase" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+<button type="submit">Contrôler la phrase</button>
+<p class="retour" id="c3-r" role="status"></p>
+</form>
+<div class="suite" id="c3-s" hidden></div>
+</article>
+</section>
+<section class="partie" aria-labelledby="t-suite">
+<h2 id="t-suite">La suite</h2>
+<article class="etape" data-etat="ferme">
+<p class="rang">Chapitre 2</p>
+<h3>Pas encore ouvert</h3>
+<p class="attente">Il s’ouvrira plus tard, un jour de fête. Le Passeur vous fera signe.</p>
+</article>
+</section>
+<style>
+.pied{display:flex;flex-direction:column;gap:10px;align-items:flex-start;color:var(--encre-douce);font-size:14px;font-weight:600}
+.discret{min-height:44px;background:transparent;color:var(--encre);border-width:1.5px;font-size:14px;padding:8px 16px}
+.discret:hover{background:rgba(255,255,255,.4)}
+.confirme{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<footer class="pied">
+<p>Ce guichet retient vos réponses sur cet appareil seulement.</p>
+<button type="button" class="discret" id="rf">Refermer le guichet</button>
+<div class="confirme" id="rf-c" hidden>
+<span>Tout refermer sur cet appareil ?</span>
+<button type="button" class="discret" id="rf-oui">Oui, tout refermer</button>
+<button type="button" class="discret" id="rf-non">Non</button>
+</div>
+</footer>
+</main>
+<script type="application/json" id="donnees">{"n":1500,"num":{"s":"a60dea7b0a77","h":["0ceee7c8","337e9a0a","8094aa03","83adf99d","acb4e904","b043269a","b2b8d26d"]},"c":[{"s":"a2731ad36de5511c","v":[{"c":"4cfb8c47ca15d390","d":"Af+WIoV8I9NxUHI15MwxgHKGyZjo6oMuVwyJS5/cu4p4mqUEbJrqulrY32O7Kmcgi8YK85ReM5Y/tj66JTb42LKAXkPlhTXkaX+JnUfob9lPVMPr2N2s4RUsAwJNT8SWmjGZb2x0kkeUPJx4b3dF242mNbcKpIgydwktT7L59BEQvGuLOm3ZFKGLYQx+E2kg2ET5pb3xDPXQNk3peHWHhsM/iRou+wJZxObjK6TvFai5quugH+ORE/STwHNIZPBIr1zkVbzlImfusAwo+FHa3MJcNwsEzKplM0c/JwkfCxzVAe+fRt4vcKa4rBoU7H1R4p2pqd0OQB5+r5jVcWz80pJ479lK4YV4kvunvqv8MtFhcVr5jvmLrB3qUaMBgQofUXcu4v7Avgb4drDN1HG8jSra5ydIUxZl6dGCFGjhy521akSqTMpZYf0crwQJaswIB6nymu0pUVs="}]},{"s":"f055ecd83a4621af","v":[{"c":"f5ab73385ee60824","d":"hOg+zi3kaqxMZSqoSTBG4PKheWEBPCbdKu5qsUrjG8LnACOpIT83JgLQBd0uuxAna9Zm2CwSMWPyAuNzjXXDsfP7RMg78gbN2EdhjURUNfI+6IUQVgmKY0Yec+lect3tbYF4JknrmkgUwgZuXy641xpxhmQGuJQJiaO0OJfx0ObGK4GtIP5w3SH1Ol2NW7mw44uY+d6Y+nVU0gnft6XqlxPiflS+Q7Mr2/PlMaG1s8hsMRs9g2iLAPZMGkEWccIezb8LvqyAsF5MEsq4mB/bJ+Xlls6NsOZt/K+yJ1oomi69DmgUMyZNwJaxbE7AcrU/Vx98RGi8zKUKu6p5SU8wftW95/2/3eG+/CXNL+67TH59ctiziarCkE6e2DrkiwXKA/85D1wpOkNF00KBEIEQNw=="}]},{"s":"ab7915ca94b1d456","v":[{"c":"12a5c96628acbaeb","d":"a2NI2dRej9Rz+Wd9Du1EvRIVKEBAkDkK6ECHar6G6SuFWRDkC55lXPF8g5QmsbuZOuK5Qn536N6tvB6fqUuFtQ9hML+PnQpuvIwmBQIbF3q6tkTCjt+AXeqDSVKJKeKcQ5i4pp7frE6pmtYRbevM3b31nQjHy1g0FTfq66A++9tLsWYfVkvUIOiXpGNh48RIpWsvMlaZlzl8somsd6hpmO7XqQm0d2jxLTLwwlufgbqDG1dknkS9msAsNzQScR4RKdqhcspuR9YPVa1EISe09AHY3zUBuapLUrVBF8EJTIKKK0DHu2K2NagyYQZ+dauo0Mq9rWW8o+SVZQMABgjwhM8hnwpU+WYYg2/XnUW7NiyR9wDRs9dMwPG43XG9gsxJuGi5gu/G/g=="}]}],"alt":{"s":"fbe4f398de189ac8","v":[{"c":"bb4c3124446c02ac","d":"+L1wA/ZdpjP5Z5TCWO2zvyCrf3/HZ1liATUvD/bgfuenZ1gDQvLx7VC3kZEXEn0mepAJQ9v16FDOfB55uAWJVGYRei1r77ARWwdtGK7v0D7EHUb3CRzWnkRSXHylOQ=="}]}}</script>
+<script id="noyau">
+(function () {
+  'use strict';
+  var K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+  function sha256(m) {
+    var l = m.length;
+    var n = ((l + 9 + 63) & -64);
+    var b = new Uint8Array(n);
+    b.set(m); b[l] = 0x80;
+    var dv = new DataView(b.buffer);
+    dv.setUint32(n - 8, Math.floor(l / 0x20000000));
+    dv.setUint32(n - 4, (l << 3) >>> 0);
+    var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    var w = new Uint32Array(64);
+    for (var o = 0; o < n; o += 64) {
+      var i;
+      for (i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+      for (i = 16; i < 64; i++) {
+        var x = w[i - 15], y = w[i - 2];
+        var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = h0, bb = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var mj = (a & bb) ^ (a & c) ^ (bb & c);
+        var t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + bb) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+    }
+    var out = new Uint8Array(32), ov = new DataView(out.buffer);
+    [h0,h1,h2,h3,h4,h5,h6,h7].forEach(function(v,j){ov.setUint32(j*4,v>>>0);});
+    return out;
+  }
+  var te = new TextEncoder(), td = new TextDecoder();
+  function octets(s){return te.encode(s);}
+  function hex(b){var s='';for(var i=0;i<b.length;i++)s+=(b[i]<16?'0':'')+b[i].toString(16);return s;}
+  function joindre(a,b){var o=new Uint8Array(a.length+b.length);o.set(a);o.set(b,a.length);return o;}
+  function depuisBase64(s){var bin=atob(s),o=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o;}
+  function canonTexte(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+  function clef(sel,canon,tours){var k=sha256(octets(sel+'|'+canon));for(var i=0;i<tours;i++)k=sha256(k);return k;}
+  var MARQUE=octets('chk');
+  function ouvrir(serrure,canon,tours){
+    var k=clef(serrure.s,canon,tours),c=hex(sha256(joindre(MARQUE,k))).slice(0,16),v=null;
+    for(var i=0;i<serrure.v.length;i++){if(serrure.v[i].c===c){v=serrure.v[i];break;}}
+    if(!v)return null;
+    var d=depuisBase64(v.d),o=new Uint8Array(d.length),n=new Uint8Array(4),bloc=null;
+    for(var j=0;j<d.length;j++){
+      if(j%32===0){var q=j/32;n[0]=(q>>>24)&255;n[1]=(q>>>16)&255;n[2]=(q>>>8)&255;n[3]=q&255;bloc=sha256(joindre(k,n));}
+      o[j]=d[j]^bloc[j%32];
+    }
+    try{return JSON.parse(td.decode(o));}catch(err){return null;}
+  }
+  function empreinte(sel,texte){return hex(sha256(octets(sel+'|'+texte))).slice(0,8);}
+  window.Guichet={sha256:sha256,hex:hex,octets:octets,canonTexte:canonTexte,ouvrir:ouvrir,empreinte:empreinte};
+})();
+</script>
+<script id="guichet">
+(function () {
+  'use strict';
+  var G=window.Guichet,D=JSON.parse(document.getElementById('donnees').textContent),CLE='guichet-passeur-v1';
+  var COMPTE=['Aucun','Un','Deux','Trois','Quatre','Cinq','Six','Sept'];
+  var ECHEC='Ce n’est pas ça. Le Passeur peut vous souffler un mot.';
+  var N=D.c.length,DEPART_INCONNU='À trouver sur vos billets';
+  var E={c:[]},ouverts=[];
+  function $(id){return document.getElementById(id);}
+  function lire(){try{var o=JSON.parse(localStorage.getItem(CLE)||'null');if(o&&Array.isArray(o.c))return o;}catch(err){}return null;}
+  function garder(){try{localStorage.setItem(CLE,JSON.stringify(E));}catch(err){}}
+  function rouvrir(donne){var c=donne&&Array.isArray(donne.c)?donne.c:[];E={c:[]};ouverts=[];for(var i=0;i<N;i++){var p=typeof c[i]==='string'?G.ouvrir(D.c[i],c[i],D.n):null;if(!p)break;E.c[i]=c[i];ouverts[i]=p;}}
+  function ligne(texte,classe){var p=document.createElement('p');if(classe)p.className=classe;p.textContent=texte;return p;}
+  function poser(el,lignes){el.textContent='';(lignes||[]).forEach(function(l){el.appendChild(ligne(l));});}
+  function poserSuite(el,contenu,frappe){el.textContent='';var t=ligne('Contrôlé','tampon');t.setAttribute('aria-hidden','true');el.appendChild(t);(contenu.s||[]).forEach(function(l){el.appendChild(ligne(l));});el.hidden=false;el.classList.toggle('vient',!!frappe);}
+  function afficher(frappe){
+    for(var i=0;i<N;i++){
+      var id='c'+(i+1),fait=!!ouverts[i],actif=!fait&&(i===0||!!ouverts[i-1]);
+      $(id).dataset.etat=fait?'passe':(actif?'ouvert':'ferme');
+      if(i>0){var prec=ouverts[i-1];$(id+'-t').textContent=prec?prec.t:'Fermé';$(id+'-a').hidden=!!prec;if(prec)poser($(id+'-q'),prec.q);$(id+'-q').hidden=!prec;}
+      $(id+'-f').hidden=!actif;var s=$(id+'-s');if(fait)poserSuite(s,ouverts[i],frappe===i);else{s.hidden=true;s.textContent='';}
+    }
+    var fin=ouverts[1],dep=$('k-depart');dep.textContent=fin&&fin.k?fin.k:DEPART_INCONNU;dep.dataset.etat=fin&&fin.k?'connu':'inconnu';
+  }
+  function dire(id,texte){$(id).textContent=texte;}
+  function montrer(id){var doux=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);try{$(id).scrollIntoView({behavior:doux?'smooth':'auto',block:'center'});}catch(err){}}
+  function entier(id){var v=$(id).value.trim();return /^\d{1,4}$/.test(v)?parseInt(v,10):null;}
+  function passer(i,canon,contenu){E.c[i]=canon;ouverts[i]=contenu;garder();dire('c'+(i+1)+'-r','');afficher(i);montrer('c'+(i+1)+'-s');}
+  $('c1-f').addEventListener('submit',function(ev){ev.preventDefault();var vus={},liste=[];for(var i=1;i<=7;i++){var n=entier('n'+i);if(n!==null&&!vus[n]){vus[n]=true;liste.push(n);}}if(liste.length<7){dire('c1-r','Il me faut sept nombres différents.');return;}liste.sort(function(a,b){return a-b;});var canon=liste.join('-'),p=G.ouvrir(D.c[0],canon,D.n);if(p){passer(0,canon,p);return;}var bons=liste.filter(function(x){return D.num.h.indexOf(G.empreinte(D.num.s,String(x)))>=0;}).length;dire('c1-r','Pas encore. '+COMPTE[bons]+' sur sept '+(bons>1?'sont justes.':(bons===1?'est juste.':'n’est juste.')));});
+  $('c2-f').addEventListener('submit',function(ev){ev.preventDefault();var v=['d-jour','d-mois','d-annee','d-heure','d-minutes'].map(entier);if(v.indexOf(null)>=0){dire('c2-r','Il me faut le jour, le mois, l’année, l’heure et les minutes.');return;}if(v[2]<100)v[2]+=2000;var canon=v.join('-'),p=G.ouvrir(D.c[1],canon,D.n);if(!p){dire('c2-r',ECHEC);return;}passer(1,canon,p);});
+  $('c3-f').addEventListener('submit',function(ev){ev.preventDefault();var canon=G.canonTexte($('phrase').value);if(!canon){dire('c3-r','Écrivez votre phrase.');return;}var p=G.ouvrir(D.c[2],canon,D.n);if(p){passer(2,canon,p);return;}var autre=G.ouvrir(D.alt,canon,D.n);dire('c3-r',autre?autre.m:ECHEC);});
+  $('rf').addEventListener('click',function(){$('rf').hidden=true;$('rf-c').hidden=false;});
+  $('rf-non').addEventListener('click',function(){$('rf-c').hidden=true;$('rf').hidden=false;});
+  $('rf-oui').addEventListener('click',function(){try{localStorage.removeItem(CLE);}catch(err){}Array.prototype.forEach.call(document.querySelectorAll('input'),function(i){i.value='';});Array.prototype.forEach.call(document.querySelectorAll('.retour'),function(p){p.textContent='';});rouvrir(null);afficher(-1);$('rf-c').hidden=true;$('rf').hidden=false;montrer('c1');});
+  function brouillons(){var o={};Array.prototype.forEach.call(document.querySelectorAll('input'),function(i){if(i.value)o[i.id]=i.value;});return o;}
+  function demarrer(d){d=d||{};rouvrir(d.E&&Array.isArray(d.E.c)?d.E:lire());afficher(-1);if(d.b)Object.keys(d.b).forEach(function(id){var i=$(id);if(i&&!i.value)i.value=d.b[id];});}
+  var chaud=window.claude&&window.claude.hot;
+  if(chaud&&chaud.snapshot)chaud.snapshot(function(){return{E:E,b:brouillons()};});
+  if(chaud&&chaud.ready)chaud.ready(demarrer);else demarrer((chaud&&chaud.data)||{});
+})();
+</script>
+</body>
+</html>
